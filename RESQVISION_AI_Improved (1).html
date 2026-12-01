@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RESQVISION AI — a flood-risk awareness and disaster-response demonstration for India.">
+  <meta name="theme-color" content="#07131b">
+  <title>RESQVISION AI | Flood Intelligence Demo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07131b;--panel:#10232d;--panel2:#132c37;--text:#edf7f7;--muted:#a7bdc3;--accent:#45d6c5;--line:#24404a;--warn:#ffd27a;--danger:#ff8177;--radius:16px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+    .skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:10px;z-index:20}.skip:focus{left:8px}
+    header{position:sticky;top:0;z-index:10;background:rgba(7,19,27,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.bar{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:2px;color:var(--accent);font-size:1.15rem}.brand span{display:block;font-size:.62rem;letter-spacing:3px;color:var(--muted)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.92rem}nav a:hover{color:var(--accent)}
+    main{max-width:1180px;margin:auto;padding:0 22px}.hero{padding:78px 0 60px;min-height:470px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:32px}.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:2px;color:var(--accent)}h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:.98;letter-spacing:-3px;margin:14px 0}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:10px 0 18px}h3{margin:0 0 8px}p{color:var(--muted);margin:8px 0 16px}.hero p{font-size:1.1rem;max-width:650px}.hero-panel,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px}.hero-panel .big{font-size:3rem;font-weight:900;color:var(--accent);line-height:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:8px 10px 0 0;padding:11px 17px;border:1px solid var(--accent);border-radius:9px;text-decoration:none;color:var(--accent);font-weight:750;background:transparent;cursor:pointer}.btn.primary{background:var(--accent);color:#062027}.btn:hover{filter:brightness(1.08)}
+    section{padding:54px 0;border-top:1px solid var(--line);scroll-margin-top:82px}.section-head{max-width:760px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card p{font-size:.94rem;margin-bottom:0}.stat{font-size:2rem;font-weight:900;color:var(--accent)}.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:.76rem;font-weight:800;background:#49391b;color:var(--warn)}.pill.high{background:#482523;color:#ffaaa2}.pill.medium{background:#49391b;color:var(--warn)}.pill.low{background:#153b34;color:#8de5c2}
+    .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:18px}.upload{border:1px dashed #5c8790;border-radius:14px;padding:22px;background:#0b1c25}.upload input{display:block;width:100%;margin:15px 0;color:var(--muted)}.preview{width:100%;max-height:280px;object-fit:contain;border-radius:10px;background:#07131b;display:none;margin-top:12px}.status{padding:12px;border-radius:10px;background:#0b1c25;color:var(--muted);min-height:48px}.notice{border-left:3px solid var(--warn);padding:10px 14px;background:#211f18;color:#f4dfae;border-radius:6px;font-size:.88rem}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.metric{background:#0b1c25;padding:13px;border-radius:10px}.metric strong{display:block;color:var(--accent);font-size:1.35rem}.zone{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.zone-list{display:grid;gap:10px}.zone small{display:block;color:var(--muted)}.filter{max-width:320px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#0b1c25;color:var(--text);margin:0 0 14px}.steps{counter-reset:step}.step{position:relative;padding:18px 18px 18px 58px}.step:before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:18px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#062027;font-weight:900}footer{text-align:center;padding:35px 20px;color:var(--muted);border-top:1px solid var(--line)}.muted{color:var(--muted)}
+    @media(max-width:760px){.hero,.demo{grid-template-columns:1fr}.hero{padding-top:55px}.bar{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero-panel{max-width:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="bar"><a class="brand" href="#top" aria-label="RESQVISION AI home">RESQVISION<span>DISASTER INTELLIGENCE</span></a><nav aria-label="Main navigation"><a href="#problem">Problem</a><a href="#demo">Flood demo</a><a href="#zones">Risk zones</a><a href="#workflow">How it works</a><a href="#requirements">Requirements</a><a href="https://resq-vision-1--1fobhjwt.preview.emergentagent.com" target="_blank" rel="noopener noreferrer">Open app ↗</a></nav></div></header>
+  <main id="main">
+    <section class="hero" id="top" style="border-top:0">
+      <div><div class="eyebrow">DISASTER INTELLIGENCE FOR INDIA</div><h1>RESQVISION AI</h1><h2>See beyond the disaster.</h2><p>A flood-awareness and emergency-response concept that brings image review, risk prioritisation and location-based information into one simple dashboard.</p><a class="btn primary" href="https://resq-vision-1--1fobhjwt.preview.emergentagent.com" target="_blank" rel="noopener noreferrer">Open RESQVISION app ↗</a><a class="btn" href="#demo">Try the HTML image preview</a><a class="btn" href="#workflow">Explore workflow</a></div>
+      <aside class="hero-panel" aria-label="Demonstration summary"><div class="eyebrow">PROJECT FOCUS</div><div class="big">FLOOD</div><p>Image-based flood assessment concept</p><div class="metrics"><div class="metric"><strong>08</strong><span class="muted">AI workflow agents</span></div><div class="metric"><strong>12</strong><span class="muted">Sample risk locations</span></div></div><p class="notice" style="margin-top:16px">Prototype interface — not an official warning or operational emergency service.</p></aside>
+    </section>
+    <section id="problem"><div class="section-head"><div class="eyebrow">01 / PROBLEM STATEMENT</div><h2>Faster understanding after a flood event.</h2><p>Flood response teams may need to review affected areas, identify possible road disruption and prioritise locations. RESQVISION presents a concept workflow for organising that information.</p></div><div class="grid"><article class="card"><h3>🌊 Flood extent</h3><p>Review submitted aerial or ground images for visible water coverage.</p></article><article class="card"><h3>🛣️ Access disruption</h3><p>Record possible road blocks and infrastructure concerns for human review.</p></article><article class="card"><h3>📍 Priority mapping</h3><p>Group reported locations by a sample risk level to support situational awareness.</p></article></div></section>
+    <section id="demo"><div class="section-head"><div class="eyebrow">02 / IMAGE INTAKE</div><h2>Flood image review demo.</h2><p>Select a JPG, PNG or WebP image to preview it in the dashboard. This standalone page does not run a trained AI model or send the image to a server.</p></div>
+      <div class="demo"><div class="upload"><h3>Upload an image</h3><label for="imageInput">Choose a flood or field image (maximum 8 MB)</label><input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview" alt="Preview of the selected image"><div id="fileStatus" class="status" role="status" aria-live="polite">No image selected yet.</div><button id="clearBtn" class="btn" type="button">Clear image</button></div>
+      <div class="card"><div class="eyebrow">ASSESSMENT PANEL</div><h3>Human-reviewed assessment</h3><p id="assessmentText">Upload an image to begin the visual review workflow.</p><div class="metrics"><div class="metric"><strong id="imageType">—</strong><span class="muted">File type</span></div><div class="metric"><strong id="imageSize">—</strong><span class="muted">File size</span></div></div><p class="notice" style="margin-top:14px">No AI prediction is generated here. Connect a validated backend model before presenting detection results or confidence scores.</p></div></div>
+    </section>
+    <section id="zones"><div class="section-head"><div class="eyebrow">03 / SAMPLE DISASTER MAP DATA</div><h2>Example risk locations.</h2><p>These are static demonstration entries for interface testing, not live alerts. Search the sample list by place or hazard.</p><input id="zoneSearch" class="filter" type="search" placeholder="Search locations or hazards" aria-label="Search sample risk locations"></div><div id="zoneList" class="zone-list">
+      <div class="zone" data-search="chennai tamil nadu flood"><div><strong>Chennai, Tamil Nadu</strong><small>Flood</small></div><span class="pill high">High</span></div>
+      <div class="zone" data-search="cuddalore tamil nadu cyclone"><div><strong>Cuddalore, Tamil Nadu</strong><small>Cyclone</small></div><span class="pill high">High</span></div>
+      <div class="zone" data-search="madurai tamil nadu drought"><div><strong>Madurai, Tamil Nadu</strong><small>Drought</small></div><span class="pill medium">Medium</span></div>
+      <div class="zone" data-search="mumbai maharashtra flood"><div><strong>Mumbai, Maharashtra</strong><small>Flood</small></div><span class="pill medium">Medium</span></div>
+      <div class="zone" data-search="wayanad kerala landslide"><div><strong>Wayanad, Kerala</strong><small>Landslide</small></div><span class="pill high">High</span></div>
+      <div class="zone" data-search="guwahati assam flood"><div><strong>Guwahati, Assam</strong><small>Flood</small></div><span class="pill high">High</span></div>
+      <div class="zone" data-search="puri odisha cyclone"><div><strong>Puri, Odisha</strong><small>Cyclone</small></div><span class="pill high">High</span></div>
+      <div class="zone" data-search="jaipur rajasthan drought"><div><strong>Jaipur, Rajasthan</strong><small>Drought</small></div><span class="pill low">Low</span></div>
+    </div><p id="emptySearch" class="muted" hidden>No matching sample locations.</p></section>
+    <section id="workflow"><div class="section-head"><div class="eyebrow">04 / SYSTEM WORKFLOW</div><h2>From image to informed action.</h2><p>The proposed platform can be organised into eight connected stages.</p></div><div class="grid"><article class="card step"><h3>Vision intake</h3><p>Receive and preview submitted imagery.</p></article><article class="card step"><h3>Object detection</h3><p>Identify relevant objects using a trained model.</p></article><article class="card step"><h3>Damage assessment</h3><p>Flag visible damage for human verification.</p></article><article class="card step"><h3>Geospatial</h3><p>Associate verified reports with map locations.</p></article><article class="card step"><h3>Risk analysis</h3><p>Combine validated observations and context.</p></article><article class="card step"><h3>Priority</h3><p>Organise reports for review by response teams.</p></article><article class="card step"><h3>Response</h3><p>Share verified information with authorised teams.</p></article><article class="card step"><h3>Reporting</h3><p>Generate a traceable summary of reviewed reports.</p></article></div></section>
+
+    <section id="requirements"><div class="section-head"><div class="eyebrow">05 / PROJECT REQUIREMENTS & FEATURE GUIDE</div><h2>What the complete RESQVISION system needs.</h2><p>Use these sections as a project checklist. Each feature links to its explanation in this HTML page; the application button opens your existing RESQVISION preview.</p></div><div class="grid">
+      <article class="card"><h3>1. Flood image upload</h3><p>Accept JPG, PNG and WebP images, validate file size and show a local preview.</p><a class="btn" href="#demo">Open image demo ↓</a></article>
+      <article class="card"><h3>2. AI flood detection</h3><p>Requires a trained and tested model, inference API, confidence threshold and clear failure handling. Not included in this static HTML.</p><a class="btn" href="#workflow">View AI workflow ↓</a></article>
+      <article class="card"><h3>3. Damage & object assessment</h3><p>Requires labelled training data, model evaluation and human verification before reporting damage.</p><a class="btn" href="#workflow">View assessment stages ↓</a></article>
+      <article class="card"><h3>4. Location & mapping</h3><p>Requires a map provider, location permission where appropriate, geocoding and verified coordinates.</p><a class="btn" href="#zones">View sample locations ↓</a></article>
+      <article class="card"><h3>5. Risk prioritisation</h3><p>Requires documented risk rules, reliable input data, timestamps and review by authorised responders.</p><a class="btn" href="#zones">View sample risk list ↓</a></article>
+      <article class="card"><h3>6. Alerts & response</h3><p>Requires a trusted data source, backend, authorised recipients, audit logs and safeguards against false alerts.</p><a class="btn" href="#workflow">View response workflow ↓</a></article>
+      <article class="card"><h3>7. Reports & history</h3><p>Requires secure storage, report generation, access controls, retention rules and traceable review history.</p><a class="btn" href="#workflow">View reporting stage ↓</a></article>
+      <article class="card"><h3>8. Quality requirements</h3><p>Test security, performance, accessibility, mobile layout, browser compatibility and error states before deployment.</p><a class="btn" href="#quality">View quality checklist ↓</a></article>
+    </div><div class="card" style="margin-top:16px"><div class="eyebrow">YOUR APPLICATION LINK</div><h3>Open the existing RESQVISION app</h3><p>This is the app preview link previously supplied for your project. The standalone HTML preview and the deployed app are separate items.</p><a class="btn primary" href="https://resq-vision-1--1fobhjwt.preview.emergentagent.com" target="_blank" rel="noopener noreferrer">Launch RESQVISION application ↗</a><p class="muted" style="overflow-wrap:anywhere;margin-top:12px">https://resq-vision-1--1fobhjwt.preview.emergentagent.com</p></div></section>
+    <section id="quality"><div class="section-head"><div class="eyebrow">06 / QUALITY CHECKLIST</div><h2>Before submitting for evaluation.</h2><p>These are implementation and evidence requirements, not a promise of a particular Hack2Skill score.</p></div><div class="grid"><article class="card"><h3>Code quality</h3><p>Semantic HTML, modular JavaScript, consistent naming, no console errors and documented setup.</p></article><article class="card"><h3>Security</h3><p>Validate uploads on both client and server, enforce authentication and authorisation, limit requests, protect secrets and use HTTPS.</p></article><article class="card"><h3>Efficiency</h3><p>Compress and resize images, avoid unnecessary requests, lazy-load large assets and measure page load and API latency.</p></article><article class="card"><h3>Testing</h3><p>Add unit, integration and end-to-end tests for valid/invalid uploads, empty states, API failures and mobile layouts.</p></article><article class="card"><h3>Accessibility</h3><p>Use labels, keyboard support, visible focus, sufficient contrast, alt text and screen-reader status announcements.</p></article><article class="card"><h3>Problem alignment</h3><p>Show the flood-response problem, intended users, end-to-end workflow, measurable outcomes and a realistic demonstration.</p></article></div></section>
+    <section><div class="section-head"><div class="eyebrow">07 / POSITIONING CONCEPT</div><h2>Designed with India in focus.</h2><p>The project may use location services or India's NavIC system in a future integrated version. This static demonstration is not connected to NavIC, GPS tracking or live government feeds.</p></div><div class="card"><h3>Responsible-use note</h3><p>Always verify AI outputs with field observations and authorised disaster-management sources. Do not use this demonstration to make emergency decisions.</p></div></section>
+  </main>
+  <footer><strong>RESQVISION AI</strong><br>SEE BEYOND THE DISASTER.<br><a href="https://resq-vision-1--1fobhjwt.preview.emergentagent.com" target="_blank" rel="noopener noreferrer">Open RESQVISION application ↗</a><br><small>Prototype demonstration · Sample data only · Not an official alert system</small></footer>
+  <script>
+    (() => {
+      'use strict';
+      const input = document.getElementById('imageInput');
+      const preview = document.getElementById('preview');
+      const status = document.getElementById('fileStatus');
+      const type = document.getElementById('imageType');
+      const size = document.getElementById('imageSize');
+      const assessment = document.getElementById('assessmentText');
+      const clear = document.getElementById('clearBtn');
+      let previewUrl = null;
+      const allowed = new Set(['image/jpeg','image/png','image/webp']);
+      function resetImage(message='No image selected yet.') {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        preview.removeAttribute('src'); preview.style.display='none';
+        type.textContent='—'; size.textContent='—'; assessment.textContent='Upload an image to begin the visual review workflow.';
+        status.textContent=message; input.value='';
+      }
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        if (!allowed.has(file.type)) { resetImage('Unsupported file. Please choose a JPG, PNG or WebP image.'); return; }
+        if (file.size > 8 * 1024 * 1024) { resetImage('The selected file is larger than 8 MB. Please choose a smaller image.'); return; }
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl; preview.style.display='block';
+        type.textContent = file.type.split('/')[1].toUpperCase();
+        size.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+        status.textContent = 'Image loaded locally: ' + file.name;
+        assessment.textContent = 'Image preview is ready. A trained flood-detection model and human review are required for a real assessment.';
+      });
+      clear.addEventListener('click', () => resetImage());
+      const search = document.getElementById('zoneSearch');
+      const zones = Array.from(document.querySelectorAll('.zone'));
+      const empty = document.getElementById('emptySearch');
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        zones.forEach(zone => {
+          const match = zone.dataset.search.includes(query);
+          zone.hidden = !match;
+          if (match) visible++;
+        });
+        empty.hidden = visible !== 0;
+      });
+      window.addEventListener('beforeunload', () => { if (previewUrl) URL.revokeObjectURL(previewUrl); });
+    })();
+  </script>
+</body>
+</html>
